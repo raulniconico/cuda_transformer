@@ -10,7 +10,9 @@
 #
 # The autotune sweep re-runs in every process even when the compiled code is
 # cached, so timings should be read from the second run, not the first.
-PYTHON ?= $(firstword $(wildcard ../.venv/bin/python) python3)
+# abspath: invoking the venv through a relative path makes CPython warn about
+# sys.prefix on every run.
+PYTHON ?= $(firstword $(abspath $(wildcard ../.venv/bin/python)) python3)
 
 all: test
 

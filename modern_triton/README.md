@@ -124,7 +124,7 @@ KV cache           4.0 MB (GQA, 2 KV heads) vs 16.0 MB (full MHA) -- 4x smaller
 first call         ~6 s to autotune the stack, +~9 s for the decode shapes
 ```
 
-All 26 kernel tests pass against float64 CPU references (max rel err ≤ 7.4e-06
+All 25 kernel tests pass against float64 CPU references (max rel err ≤ 7.4e-06
 in fp32; the fp16 kernel matches an fp16-input reference to 3.8e-06 and differs
 from the fp32 reference by 1.5e-02, which is exactly fp16 input rounding). Two
 of the tests are end to end: the whole stack against a torch reference model

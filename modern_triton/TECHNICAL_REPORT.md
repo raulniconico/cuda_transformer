@@ -295,7 +295,7 @@ Triton users pre-warm their caches.
 
 ## 7. Verification
 
-`make test` runs 26 checks. Every reference is computed on the CPU in float64
+`make test` runs 25 checks. Every reference is computed on the CPU in float64
 and only then narrowed, which is what the C++ tests do with their `double`
 accumulators, and the shapes are deliberately ragged (M=67, N=130, K=71;
 T=70 against T_max=96; d_ff=300; vocab=1001) so that a kernel which only works
