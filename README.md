@@ -14,7 +14,7 @@ same model with no kernels at all — idiomatic **PyTorch**, JIT-compiled.
 | [`modern`](modern/) | LLaMA-style decoder-only | what replaced it: RMSNorm, RoPE, GQA, SwiGLU, FlashAttention, KV cache, register-blocked GEMM, tensor cores |
 | [`toolkit`](toolkit/) | the same LLaMA-style model as `modern` | the same model on **cuBLAS, CUB, cuRAND and CUDA graphs** — 1.2–2.9× faster, and one place where it is not |
 | [`modern_triton`](modern_triton/) | the same LLaMA-style model as `modern` | the same model in **Triton** — 3.4× faster attention, 1.4× slower fp32 GEMM, and a new bottleneck that is not the GPU |
-| [`pytorch`](pytorch/) | the same LLaMA-style model as `modern` | the same model in **PyTorch + `torch.jit.script`** — 72 lines of ops, the fastest attention in the repo, and 122 kernel launches where CUDA needs 43 |
+| [`pytorch`](modern_pytorch/) | the same LLaMA-style model as `modern` | the same model in **PyTorch + `torch.jit.script`** — 72 lines of ops, the fastest attention in the repo, and 122 kernel launches where CUDA needs 43 |
 
 Each folder is self-contained (its own `Makefile`, kernels, model, demo, tests)
 and carries a `README.md` and a `TECHNICAL_REPORT.md`. Every kernel is
@@ -133,9 +133,9 @@ is positive at inference context lengths and negative at long ones.
    hand-mapped scalar loops, and the bank-conflict fix that is now
    inexpressible. Then `modern_triton/TECHNICAL_REPORT.md` §3 (why that is
    3.4× faster), §2 (the one place it loses), and §5 (the host).
-8. `pytorch/ops.py` — all fifteen of `modern`'s kernels as library calls in 72
+8. `modern_pytorch/ops.py` — all fifteen of `modern`'s kernels as library calls in 72
    lines, each next to the name of the kernel it replaced and what was lost
-   with it. Then `pytorch/TECHNICAL_REPORT.md` §3 (attention as a run-time
+   with it. Then `modern_pytorch/TECHNICAL_REPORT.md` §3 (attention as a run-time
    dispatch decision, and the flag that quietly undoes FlashAttention), §4
    (196 launches eager, 122 scripted, 62 compiled, against 43 by hand) and §5
    (why that makes the KV cache stop paying for itself).
